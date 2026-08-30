@@ -1,0 +1,26 @@
+# Virtual environment
+.venv/
+venv/
+
+# Bytecode Python
+__pycache__/
+*.py[cod]
+
+# Segreti: contiene le API key usate in notes/31_api_call.py
+.env
+
+# Materiale personale di studio (percorso guidato, non teoria)
+teach/
+
+# Output generati eseguendo gli esempi
+result.json
+*.log
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# File di appoggio personale, non fa parte del repo
+PUSH_WEEKEND.md
