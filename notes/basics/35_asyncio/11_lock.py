@@ -77,8 +77,8 @@ saldo_senza_lock = 100
 async def preleva_senza_lock(importo: int):
     global saldo_senza_lock
 
-    attuale = saldo_senza_lock          # 1. leggo
-    await asyncio.sleep(0.01)           # 2. cedo il controllo: entrano gli altri
+    attuale = saldo_senza_lock  # 1. leggo
+    await asyncio.sleep(0.01)  # 2. cedo il controllo: entrano gli altri
     saldo_senza_lock = attuale - importo  # 3. scrivo un valore ormai vecchio
 
 

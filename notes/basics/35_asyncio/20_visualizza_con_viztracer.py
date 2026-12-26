@@ -15,10 +15,10 @@ E' lo strumento che risponde a "ma cosa sta succedendo davvero?".
 Dalla cartella del progetto, con il .venv attivo:
 
     # 1. traccia ed apre subito il grafico nel browser
-    viztracer --log_async --open notes/34_asyncio/20_visualizza_con_viztracer.py
+    viztracer --log_async --open notes/basics/35_asyncio/20_visualizza_con_viztracer.py
 
     # 2. oppure: salva e apri dopo
-    viztracer --log_async -o traccia.json notes/34_asyncio/20_visualizza_con_viztracer.py
+    viztracer --log_async -o traccia.json notes/basics/35_asyncio/20_visualizza_con_viztracer.py
     vizviewer traccia.json
 
 Se `viztracer` non e' nel PATH, usa la forma lunga:
@@ -93,7 +93,7 @@ Traccia anche il file 14 e confronta la fase "8 thread" con la fase
 non scende, nella seconda scendono davvero in parallelo. E' il GIL,
 disegnato.
 
-    viztracer --log_async --open notes/34_asyncio/14_gil_thread_vs_processi.py
+    viztracer --log_async --open notes/basics/35_asyncio/14_gil_thread_vs_processi.py
 """
 
 import asyncio

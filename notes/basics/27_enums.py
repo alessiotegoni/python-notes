@@ -6,10 +6,12 @@ class TEST_ENUM(Enum):
     PAPER = 2
     SCISSORS = 3
 
-print(TEST_ENUM(2)) # PAPER
-print(TEST_ENUM.PAPER) # PAPER
-print(TEST_ENUM["PAPER"]) # PAPER
-print(TEST_ENUM.PAPER.value) # 2
+
+print(TEST_ENUM(2))  # TEST_ENUM.PAPER
+print(TEST_ENUM["PAPER"])  # TEST_ENUM.PAPER
+print(TEST_ENUM.PAPER)  # TEST_ENUM.PAPER
+print(TEST_ENUM.PAPER.name)  # PAPER
+print(TEST_ENUM.PAPER.value)  # 2
 
 
 # --- da es_06 ---
@@ -17,13 +19,15 @@ print(TEST_ENUM.PAPER.value) # 2
 
 from enum import Enum
 
+
 class ModelTier(Enum):
     FAST = "fast"
     BALANCED = "balanced"
     PREMIUM = "premium"
 
-print(ModelTier("fast"))      # dal VALORE  -> ModelTier.FAST
-print(ModelTier["FAST"])      # dal NOME    -> ModelTier.FAST
+
+print(ModelTier("fast"))  # dal VALORE  -> ModelTier.FAST
+print(ModelTier["FAST"])  # dal NOME    -> ModelTier.FAST
 
 # Quando i dati arrivano da un json (`{"tier": "fast"}`) si costruisce dal
 # valore. Un valore inesistente solleva ValueError, ed e' giusto che lo faccia:
@@ -40,8 +44,8 @@ except ValueError as errore:
 # --- da es_07 ---
 # Literal NON VALIDA NIENTE A RUNTIME. E' il punto piu' importante.
 
-from typing import Literal, get_args
 from dataclasses import dataclass, field
+from typing import Literal, get_args
 
 Role = Literal["system", "user", "assistant"]
 
@@ -49,6 +53,7 @@ Role = Literal["system", "user", "assistant"]
 # invece di riscrivere la stessa lista in una tupla a parte (che poi diverge).
 VALID_ROLES: tuple[Role, ...] = get_args(Role)
 print("ruoli:", VALID_ROLES)
+
 
 @dataclass
 class Message:
@@ -67,6 +72,7 @@ class Message:
         # contratto imposto dall'interprete.
         if self.role not in VALID_ROLES:
             raise ValueError(f"invalid role: {self.role}")
+
 
 try:
     Message(role="pirata", content="arrr")
@@ -87,13 +93,15 @@ print("tags separate:", primo.tags, secondo.tags)
 # --- da es_07 ---
 # frozen=True: immutabile E hashabile, ed e' lo stesso contratto di __hash__.
 
+
 @dataclass(frozen=True)
 class ModelConfig:
     name: str
     temperature: float = 0.7
 
+
 config = ModelConfig("gpt-4o")
-print({config})                    # frozen -> hashabile, entra in un set
+print({config})  # frozen -> hashabile, entra in un set
 try:
     config.temperature = 0.2
 except Exception as errore:
@@ -101,6 +109,7 @@ except Exception as errore:
 
 # Per una variante si costruisce, non si muta:
 from dataclasses import replace
+
 print(replace(config, temperature=0.2))
 
 # Una @dataclass normale (mutabile) genera __eq__ e mette __hash__ a None:

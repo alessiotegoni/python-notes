@@ -152,7 +152,11 @@ ritardo di una coroutine che chiede di essere risvegliata ogni 50 ms:
 import asyncio
 import contextvars
 import time
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
+from concurrent.futures import (
+    ProcessPoolExecutor,
+    ThreadPoolExecutor,
+    as_completed,
+)
 from functools import partial
 
 # Il contesto della "richiesta corrente": lo stesso pattern con cui in
@@ -228,7 +232,9 @@ async def battito(etichetta: str, battiti: int = 40, intervallo: float = 0.05):
         ritardo_massimo = max(ritardo_massimo, adesso - ultimo - intervallo)
         ultimo = adesso
 
-    print(f"  [{etichetta}] ritardo massimo del loop: {ritardo_massimo * 1000:.0f} ms")
+    print(
+        f"  [{etichetta}] ritardo massimo del loop: {ritardo_massimo * 1000:.0f} ms"
+    )
 
 
 async def demo_as_completed_blocca():
@@ -237,7 +243,9 @@ async def demo_as_completed_blocca():
     e i tempi del calcolo sono giusti: l'unico danno e' che per tutta la
     durata il loop non risponde piu' a nessun altro.
     """
-    print("\n=== demo 2: as_completed sincrono dentro una coroutine (SBAGLIATO) ===")
+    print(
+        "\n=== demo 2: as_completed sincrono dentro una coroutine (SBAGLIATO) ==="
+    )
 
     async def blocca():
         with ProcessPoolExecutor(max_workers=4) as executor:
@@ -267,7 +275,10 @@ async def demo_run_in_executor():
     async def calcola():
         with ProcessPoolExecutor(max_workers=4) as executor:
             return await asyncio.gather(
-                *(loop.run_in_executor(executor, lavoro_cpu, i, PESO) for i in range(4))
+                *(
+                    loop.run_in_executor(executor, lavoro_cpu, i, PESO)
+                    for i in range(4)
+                )
             )
 
     async with asyncio.TaskGroup() as tg:
@@ -288,7 +299,7 @@ async def demo_wrap_future():
     with ThreadPoolExecutor(max_workers=2) as executor:
         futuro_sincrono = executor.submit(lavoro_bloccante, 0.3)
         print(f"  tipo ottenuto da submit: {type(futuro_sincrono).__name__}")
-        
+
         try:
             await futuro_sincrono
         except TypeError as errore:
@@ -310,28 +321,39 @@ async def demo_to_thread_vs_pool():
     richiesta_corrente.set("req-42")
 
     # 1) I CONTEXTVARS
-    print(f"  to_thread vede il contesto:        {await asyncio.to_thread(leggi_contesto)}")
+    print(
+        f"  to_thread vede il contesto:        {await asyncio.to_thread(leggi_contesto)}"
+    )
     with ThreadPoolExecutor(max_workers=1) as executor:
         visto = await loop.run_in_executor(executor, leggi_contesto)
         print(f"  run_in_executor vede il contesto: {visto}")
 
     # 2) I KWARGS: run_in_executor prende solo posizionali, servono partial.
     with ThreadPoolExecutor(max_workers=1) as executor:
-        risultato = await loop.run_in_executor(executor, partial(lavoro_bloccante, secondi=0.1))
+        risultato = await loop.run_in_executor(
+            executor, partial(lavoro_bloccante, secondi=0.1)
+        )
         print(f"  kwargs via partial: {risultato}")
-    print(f"  kwargs diretti:     {await asyncio.to_thread(lavoro_bloccante, secondi=0.1)}")
+    print(
+        f"  kwargs diretti:     {await asyncio.to_thread(lavoro_bloccante, secondi=0.1)}"
+    )
 
     # 3) IL TETTO: sei attese da 0.2s in un pool da 2 thread vanno in fila
     #    (tre giri = ~0.6s); con to_thread partono tutte insieme (~0.2s).
     inizio = time.perf_counter()
     with ThreadPoolExecutor(max_workers=2) as executor:
         await asyncio.gather(
-            *(loop.run_in_executor(executor, lavoro_bloccante, 0.2) for _ in range(6))
+            *(
+                loop.run_in_executor(executor, lavoro_bloccante, 0.2)
+                for _ in range(6)
+            )
         )
     print(f"  pool dedicato da 2 thread: {time.perf_counter() - inizio:.2f}s")
 
     inizio = time.perf_counter()
-    await asyncio.gather(*(asyncio.to_thread(lavoro_bloccante, 0.2) for _ in range(6)))
+    await asyncio.gather(
+        *(asyncio.to_thread(lavoro_bloccante, 0.2) for _ in range(6))
+    )
     print(f"  to_thread (pool condiviso): {time.perf_counter() - inizio:.2f}s")
 
 

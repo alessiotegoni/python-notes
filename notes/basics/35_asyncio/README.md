@@ -76,7 +76,7 @@ Timeline visuale gia' pronta: [20_visualizza_con_viztracer.py](20_visualizza_con
 `viztracer` e' gia' installato nel `.venv` del progetto.
 
 ```
-viztracer --log_async --open notes/34_asyncio/20_visualizza_con_viztracer.py
+viztracer --log_async --open notes/basics/35_asyncio/20_visualizza_con_viztracer.py
 ```
 
 Altri strumenti esterni:

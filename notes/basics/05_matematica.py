@@ -5,8 +5,8 @@ print(x - y)
 print(x * y)
 print(x / y)
 print(x % y)
-print(x ** 2)
-print(x // 2) # Risultato arrotondato per difetto
+print(x**2)
+print(x // 2)  # Risultato arrotondato per difetto
 
 x = 15
 x += 2
@@ -20,8 +20,8 @@ x **= 2
 
 x = min(6, 10, 25)
 x = max(30, 40, 0)
-x = abs(-5) # Valore assoluto
-x = pow(5, 2) # Potenza
+x = abs(-5)  # Valore assoluto
+x = pow(5, 2)  # Potenza
 
 print(x)
 
@@ -35,10 +35,7 @@ print(b)
 b = any(numbers)
 print(b)
 
-scores = [
-    { "name": "bob", "score": 20 },
-    { "name": "Sandra", "score": 95 }
-]
+scores = [{"name": "bob", "score": 20}, {"name": "Sandra", "score": 95}]
 
 # {'name': 'Sandra', 'score': 95}
 max_score = max(scores, key=lambda student: student["score"])
@@ -46,5 +43,4 @@ max_score = max(scores, key=lambda student: student["score"])
 # {'name': 'bob', 'score': 20}
 min_score = min(scores, key=lambda student: student["score"])
 
-print(min_score)
-print(max_score)
+print(min_score, max_score)
