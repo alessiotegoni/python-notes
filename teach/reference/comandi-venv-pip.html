@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet — venv &amp; pip (Windows/PowerShell)</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+
+  <p class="kicker">Riferimento rapido</p>
+  <h1>venv &amp; pip — Cheat sheet</h1>
+  <p class="subtitle">Windows / PowerShell · con Smart App Control attivo · parallelo Node ↔ Python. Fatto per essere stampato e tenuto accanto.</p>
+
+  <h2>Ciclo di vita di un progetto</h2>
+  <table>
+    <thead><tr><th>Passo</th><th>Comando (PowerShell)</th><th class="col-node">Equivalente Node</th></tr></thead>
+    <tbody>
+      <tr><td>Creare l'ambiente (una volta)</td><td><code>py -m venv .venv</code></td><td>—</td></tr>
+      <tr><td>Attivare (ogni sessione)</td><td><code>.\.venv\Scripts\Activate.ps1</code></td><td>—</td></tr>
+      <tr><td>Disattivare</td><td><code>deactivate</code></td><td>—</td></tr>
+      <tr><td>Installare un pacchetto</td><td><code>python -m pip install requests</code></td><td><code>npm install requests</code></td></tr>
+      <tr><td>Installare una versione</td><td><code>python -m pip install "requests==2.32.0"</code></td><td><code>npm install requests@2.32.0</code></td></tr>
+      <tr><td>Elencare gli installati</td><td><code>python -m pip list</code></td><td><code>npm list</code></td></tr>
+      <tr><td>Dettagli di un pacchetto</td><td><code>python -m pip show requests</code></td><td><code>npm view requests</code></td></tr>
+      <tr><td>Rimuovere</td><td><code>python -m pip uninstall requests</code></td><td><code>npm uninstall requests</code></td></tr>
+      <tr><td>Salvare le dipendenze</td><td><code>python -m pip freeze &gt; requirements.txt</code></td><td>(automatico in <code>package.json</code>)</td></tr>
+      <tr><td>Reinstallare da manifest</td><td><code>python -m pip install -r requirements.txt</code></td><td><code>npm install</code></td></tr>
+      <tr><td>Aggiornare pip stesso</td><td><code>python -m pip install --upgrade pip</code></td><td><code>npm install -g npm</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Le due regole che ti salvano su questo PC</h2>
+  <div class="callout danger">
+    <span class="label">Regola 1 — attivazione</span>
+    Mai <code>source ...</code> (è bash). Su PowerShell sempre
+    <code>.\.venv\Scripts\Activate.ps1</code>.
+  </div>
+  <div class="callout danger">
+    <span class="label">Regola 2 — Smart App Control</span>
+    Mai chiamare gli <code>.exe</code> del venv direttamente (<code>pip</code>, <code>black</code>…):
+    vengono bloccati. Sempre <code>python -m &lt;strumento&gt;</code>.
+  </div>
+
+  <h2>Globale o nel venv? Decide il <code>python</code> attivo</h2>
+  <p>
+    <code>python -m pip install</code> <strong>non</strong> significa «installa nel venv».
+    Significa «installa nel pip del <code>python</code> attivo <em>adesso</em>». È
+    l'attivazione a spostare l'interruttore:
+  </p>
+  <table>
+    <tbody>
+      <tr><td>Prompt mostra <code>(.venv)</code> → installi <strong>nel venv</strong></td><td><code>python -m pip install requests</code></td></tr>
+      <tr><td>Nessun <code>(.venv)</code> → installi <strong>globalmente</strong></td><td><code>py -m pip install requests</code></td></tr>
+    </tbody>
+  </table>
+  <p>Per sapere <em>dove</em> finirà, prima di installare:</p>
+  <pre><code><span class="prompt">PS&gt;</span> python -m pip --version   <span class="comment"># stampa il percorso del pip attivo</span>
+<span class="prompt">PS&gt;</span> python -c "import sys; print(sys.executable)"   <span class="comment"># quale python è attivo</span></code></pre>
+  <div class="callout danger">
+    <span class="label">Attenzione — il globale è come <code>npm install -g</code></span>
+    Installare globalmente sporca il python di sistema e crea conflitti di versione tra
+    progetti. Regola sana: <strong>quasi tutto va nel venv</strong>. Il globale solo per
+    tool CLI da usare ovunque — e per quelli si preferisce <code>pipx</code>, che isola
+    ogni strumento nel suo mini-venv.
+  </div>
+
+  <h2>Se PowerShell blocca l'attivazione (execution policy)</h2>
+  <p>
+    La prima volta, <code>Activate.ps1</code> potrebbe dare
+    <code>running scripts is disabled on this system</code>. È una policy separata da Smart
+    App Control. Si sblocca <strong>solo per il tuo utente</strong> (non serve amministratore):
+  </p>
+  <pre><code><span class="prompt">PS&gt;</span> Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned</code></pre>
+  <p>
+    <code>RemoteSigned</code> = «gli script scaricati da internet devono essere firmati, ma
+    quelli che crei tu localmente (come <code>Activate.ps1</code>) possono girare». È il
+    livello sicuro e sufficiente.
+  </p>
+
+  <h2>Dizionario Node → Python</h2>
+  <table>
+    <tbody>
+      <tr><td class="col-node"><code>node_modules/</code></td><td class="col-py"><code>.venv/</code></td><td>cartella isolata delle dipendenze</td></tr>
+      <tr><td class="col-node"><code>package.json</code></td><td class="col-py"><code>requirements.txt</code></td><td>elenco delle dipendenze</td></tr>
+      <tr><td class="col-node"><code>package-lock.json</code></td><td class="col-py"><code>requirements.txt</code> con <code>==</code></td><td>versioni bloccate</td></tr>
+      <tr><td class="col-node"><code>npm</code></td><td class="col-py"><code>pip</code></td><td>gestore pacchetti</td></tr>
+      <tr><td class="col-node">npmjs.com</td><td class="col-py">pypi.org</td><td>registry pubblico</td></tr>
+      <tr><td class="col-node"><code>npx</code></td><td class="col-py"><code>python -m &lt;tool&gt;</code></td><td>eseguire un tool installato</td></tr>
+    </tbody>
+  </table>
+
+  <div class="footer-nav">
+    <a href="../lessons/0001-venv-e-pip-da-node-a-python.html">← Lezione 01</a>
+    <a href="https://pip.pypa.io/en/stable/cli/" target="_blank">Riferimento comandi pip (ufficiale)</a>
+  </div>
+
+</body>
+</html>

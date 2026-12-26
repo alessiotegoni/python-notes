@@ -9,8 +9,6 @@ __pycache__/
 # Segreti: contiene le API key usate in notes/31_api_call.py
 .env
 
-# Materiale personale di studio (percorso guidato, non teoria)
-teach/
 
 # Output generati eseguendo gli esempi
 result.json

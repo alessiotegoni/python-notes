@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lezione 01 — venv e pip, da Node a Python</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+
+  <p class="kicker">Lezione 01 · venv &amp; pip</p>
+  <h1>Da <code>node_modules</code> a <code>.venv</code></h1>
+  <p class="subtitle">Ambienti isolati e gestione pacchetti in Python, spiegati partendo da ciò che già sai di Node e npm — e facendo funzionare tutto su Windows/PowerShell.</p>
+
+  <h2>1. Il modello mentale: lo conosci già</h2>
+  <p>
+    In Node non installi (quasi mai) i pacchetti a livello globale: crei una cartella
+    <code>node_modules</code> <em>dentro il progetto</em>, così ogni progetto ha le sue
+    versioni senza pestarsi i piedi con gli altri. Python fa <strong>esattamente la stessa
+    cosa</strong>, solo che quella cartella isolata si chiama <strong>virtual environment</strong>
+    (il tuo <code>.venv</code>), e lo strumento che ci mette dentro i pacchetti si chiama
+    <strong>pip</strong> invece di <code>npm</code>.
+  </p>
+
+  <table>
+    <thead>
+      <tr><th>Concetto</th><th class="col-node">Node / npm</th><th class="col-py">Python</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Cartella isolata delle dipendenze</td><td><code>node_modules/</code></td><td><code>.venv/</code></td></tr>
+      <tr><td>Gestore di pacchetti</td><td><code>npm</code></td><td><code>pip</code></td></tr>
+      <tr><td>Registry pubblico</td><td>npmjs.com</td><td>PyPI (pypi.org)</td></tr>
+      <tr><td>Manifest delle dipendenze</td><td><code>package.json</code></td><td><code>requirements.txt</code></td></tr>
+      <tr><td>Lockfile / versioni esatte</td><td><code>package-lock.json</code></td><td><code>requirements.txt</code> con <code>==</code></td></tr>
+      <tr><td>Installa tutto il manifest</td><td><code>npm install</code></td><td><code>pip install -r requirements.txt</code></td></tr>
+      <tr><td>Aggiungi un pacchetto</td><td><code>npm install requests</code></td><td><code>pip install requests</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <span class="label">La differenza chiave</span>
+    In Node l'isolamento è <em>automatico</em>: <code>npm install</code> crea da solo
+    <code>node_modules</code> nella cartella. In Python l'isolamento è <strong>esplicito</strong>:
+    prima <em>crei</em> l'ambiente, poi lo <em>attivi</em>, e solo allora pip installa lì dentro.
+    Attivare il venv è come dire alla shell «per questa sessione, <code>python</code> e
+    <code>pip</code> sono quelli della cartella <code>.venv</code>».
+  </div>
+
+  <h2>2. Il ciclo completo (comandi giusti per PowerShell)</h2>
+  <pre><code><span class="comment"># 1 · Creare l'ambiente — si fa UNA volta per progetto</span>
+<span class="prompt">PS&gt;</span> py -m venv .venv
+
+<span class="comment"># 2 · Attivarlo — a ogni nuova sessione del terminale</span>
+<span class="prompt">PS&gt;</span> .\.venv\Scripts\Activate.ps1
+<span class="comment">#   ora il prompt mostra (.venv) in verde all'inizio della riga</span>
+
+<span class="comment"># 3 · Installare e gestire i pacchetti  (nota: python -m pip)</span>
+<span class="prompt">(.venv) PS&gt;</span> python -m pip install requests
+<span class="prompt">(.venv) PS&gt;</span> python -m pip list
+<span class="prompt">(.venv) PS&gt;</span> python -m pip freeze &gt; requirements.txt
+
+<span class="comment"># 4 · Uscire dall'ambiente</span>
+<span class="prompt">(.venv) PS&gt;</span> deactivate</code></pre>
+
+  <h2>3. I tuoi due errori, spiegati</h2>
+
+  <h3 style="color:var(--danger)">❌ <code>source: is not recognized</code></h3>
+  <p>
+    Il corso mostra <code>source .venv/Scripts/activate</code>. Ma <code>source</code> è un
+    comando della shell <strong>bash</strong> (Mac/Linux): non esiste in PowerShell — nello
+    stesso modo in cui uno script bash con <code>export VAR=1</code> non gira su Windows.
+    Il tuo <code>.venv</code> contiene <em>più</em> file di attivazione, uno per shell.
+    Tu devi usare quello di PowerShell:
+  </p>
+  <pre><code><span class="comment"># invece di:  source .venv/Scripts/activate   (bash)</span>
+<span class="prompt">PS&gt;</span> .\.venv\Scripts\Activate.ps1</code></pre>
+  <p class="callout ok">
+    <span class="label">Perché quel <code>.\</code> davanti</span>
+    PowerShell, per sicurezza, non esegue uno script che sta nella cartella corrente se
+    non glielo indichi esplicitamente col percorso <code>.\</code>. È l'equivalente di dover
+    scrivere <code>./script.sh</code> invece di <code>script.sh</code> su Linux.
+  </p>
+
+  <h3 style="color:var(--danger)">❌ <code>pip.exe … Un criterio di controllo dell'applicazione ha bloccato il file</code></h3>
+  <p>
+    Questo non c'entra con Python: è <strong>Controllo app intelligente (Smart App Control)</strong>
+    di Windows 11. Quando crei un venv, Python genera al volo dei piccoli <code>.exe</code>
+    (<code>pip.exe</code>, e domani <code>black.exe</code>, <code>flake8.exe</code>…). Sono file
+    <em>nuovi, creati sul tuo PC, non firmati</em>: per Windows sono «sconosciuti», e la
+    protezione li blocca in via precauzionale.
+  </p>
+  <p>
+    La cura giusta <strong>non</strong> è disattivare quella protezione (per riattivarla
+    servirebbe reinstallare Windows). La cura è non lanciare l'<code>.exe</code> sconosciuto,
+    ma chiedere a <code>python.exe</code> — che invece è firmato e riconosciuto — di eseguire
+    pip come <em>modulo</em>:
+  </p>
+  <pre><code><span class="comment"># invece di:  pip list        →  lancia pip.exe (bloccato)</span>
+<span class="prompt">(.venv) PS&gt;</span> python -m pip list
+<span class="prompt">(.venv) PS&gt;</span> python -m pip install requests</code></pre>
+  <div class="callout ok">
+    <span class="label">Regola d'oro per il tuo PC</span>
+    Da qui in avanti, ogni strumento a riga di comando installato con pip, chiamalo con
+    <code>python -m &lt;nome&gt;</code> invece che col suo <code>.exe</code>. È anche il modo
+    <strong>ufficialmente raccomandato</strong> (pure su Mac/Linux): garantisce che pip
+    lavori sull'<em>esatto</em> Python attivo, senza ambiguità. Vale la pena prenderci
+    l'abitudine subito.
+  </div>
+
+  <div class="callout">
+    <span class="label">Ma allora installo nel venv o globalmente?</span>
+    <code>python -m pip install</code> non installa «nel venv» per magia: installa nel pip
+    del <code>python</code> <em>attivo</em>. Se vedi <code>(.venv)</code> nel prompt →
+    finisce nel venv. Se non lo vedi → finisce nel python globale. Per installare
+    <em>di proposito</em> globalmente: <code>deactivate</code>, poi <code>py -m pip install …</code>
+    — ma è come <code>npm install -g</code>, da usare con parsimonia. Dettagli e verifiche
+    nel <a href="../reference/comandi-venv-pip.html">cheat sheet</a>.
+  </div>
+
+  <h2>4. Verifica (recupero attivo)</h2>
+  <p>Non guardare la tabella qui sopra. Rispondi a memoria — è così che si fissa.</p>
+
+  <div class="quiz" id="quiz">
+    <div class="q">1 · Sei su PowerShell. Quale comando <em>attiva</em> il virtual environment?</div>
+    <button data-correct="false">source .venv/Scripts/activate</button>
+    <button data-correct="true">.\.venv\Scripts\Activate.ps1</button>
+    <button data-correct="false">npm run .venv/Scripts/activate</button>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="quiz" id="quiz2">
+    <div class="q">2 · <code>pip list</code> viene bloccato da Smart App Control. Cosa scrivi?</div>
+    <button data-correct="false">disattivo Controllo app intelligente</button>
+    <button data-correct="false">reinstallo pip come amministratore</button>
+    <button data-correct="true">python -m pip list dentro il venv</button>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="quiz" id="quiz3">
+    <div class="q">3 · Il file Python che fa da manifest, come <code>package.json</code>, è:</div>
+    <button data-correct="true">requirements.txt generato con freeze</button>
+    <button data-correct="false">package.json come accade in Node</button>
+    <button data-correct="false">venv.config posto dentro la cartella</button>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="ask-teacher">
+    <strong>Sono il tuo insegnante.</strong> Se qualcosa non è chiaro — perché serve
+    <code>freeze</code>, come funziona <code>-r</code>, cosa c'è dentro <code>.venv</code> —
+    chiedimelo nella chat e approfondiamo insieme. Le domande sono parte della lezione.
+  </div>
+
+  <div class="callout">
+    <span class="label">Fonte primaria consigliata</span>
+    Leggi la tabella di attivazione ufficiale (c'è la riga per PowerShell):
+    <a href="https://docs.python.org/3/library/venv.html#how-venvs-work" target="_blank">docs.python.org — How venvs work</a>.
+    Sul <em>perché</em> di <code>python -m pip</code>: <a href="https://snarky.ca/why-you-should-use-python-m-pip/" target="_blank">Brett Cannon (core dev Python)</a>.
+  </div>
+
+  <div class="footer-nav">
+    <a href="../reference/comandi-venv-pip.html">→ Cheat sheet: comandi venv &amp; pip</a>
+    <a href="https://docs.python.org/3/library/venv.html" target="_blank">Doc ufficiale venv</a>
+  </div>
+
+  <script>
+    document.querySelectorAll('.quiz').forEach(function (quiz) {
+      var fb = quiz.querySelector('.feedback');
+      quiz.querySelectorAll('button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var right = btn.dataset.correct === 'true';
+          btn.classList.add(right ? 'correct' : 'wrong');
+          fb.textContent = right
+            ? '✓ Esatto. Questo è il modo giusto sul tuo sistema.'
+            : '✗ Non su questo PC — riprova, la scelta giusta è un\'altra.';
+          if (right) quiz.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

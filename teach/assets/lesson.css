@@ -1,0 +1,212 @@
+/* ============================================================
+   Stylesheet condiviso per tutte le lezioni e i riferimenti.
+   Estetica Tufte: tipografia leggibile, molto respiro, stampa pulita.
+   Supporta tema chiaro e scuro (prefers-color-scheme).
+   ============================================================ */
+
+:root {
+  --bg: #fdfcf9;
+  --fg: #1a1a17;
+  --muted: #6b6a63;
+  --rule: #e2e0d6;
+  --accent: #7a5cff;      /* viola: identità del corso */
+  --accent-soft: #efeaff;
+  --code-bg: #f3f1ea;
+  --code-fg: #22303a;
+  --ok: #1f7a4d;
+  --ok-soft: #e6f4ec;
+  --danger: #b3261e;
+  --danger-soft: #fbeae9;
+  --node: #539e43;        /* verde Node */
+  --py: #3572a5;          /* blu Python */
+  --maxw: 46rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16151a;
+    --fg: #e9e7e0;
+    --muted: #9d9b93;
+    --rule: #2c2b33;
+    --accent: #a892ff;
+    --accent-soft: #241f38;
+    --code-bg: #201f27;
+    --code-fg: #cfe3f0;
+    --ok: #6fce9f;
+    --ok-soft: #16281f;
+    --danger: #ff8a80;
+    --danger-soft: #2c1917;
+    --node: #7ec46b;
+    --py: #6da3d6;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.62;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 3.5rem 1.4rem 6rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Intestazione ---- */
+.kicker {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+h1 {
+  font-size: 2.1rem;
+  line-height: 1.15;
+  margin: 0 0 0.4rem;
+  letter-spacing: -0.01em;
+}
+.subtitle {
+  color: var(--muted);
+  font-style: italic;
+  margin: 0 0 2.4rem;
+}
+h2 {
+  font-size: 1.4rem;
+  margin: 2.8rem 0 0.8rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--rule);
+}
+h3 { font-size: 1.12rem; margin: 1.8rem 0 0.5rem; }
+
+p { margin: 0 0 1.1rem; }
+strong { font-weight: 700; }
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---- Codice ---- */
+code {
+  font-family: "SF Mono", "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 0.86em;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  padding: 0.12em 0.4em;
+  border-radius: 4px;
+}
+pre {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  padding: 1rem 1.2rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  margin: 0 0 1.2rem;
+}
+pre code { background: none; padding: 0; font-size: 0.9rem; line-height: 1.55; }
+.prompt { color: var(--muted); user-select: none; }
+.comment { color: var(--muted); font-style: italic; }
+
+/* ---- Callout ---- */
+.callout {
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  padding: 0.9rem 1.1rem;
+  border-radius: 0 8px 8px 0;
+  margin: 0 0 1.3rem;
+  font-size: 0.98rem;
+}
+.callout.ok { border-color: var(--ok); background: var(--ok-soft); }
+.callout.danger { border-color: var(--danger); background: var(--danger-soft); }
+.callout .label {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+/* ---- Tabella ponte Node ↔ Python ---- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1.4rem;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.92rem;
+}
+th, td {
+  text-align: left;
+  padding: 0.6rem 0.7rem;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+th { font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+td code { font-size: 0.82em; }
+.col-node { color: var(--node); font-weight: 600; }
+.col-py { color: var(--py); font-weight: 600; }
+
+/* ---- Quiz interattivo ---- */
+.quiz {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 1.2rem 1.3rem;
+  margin: 1.5rem 0;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+.quiz .q { font-weight: 600; margin-bottom: 0.9rem; font-size: 1rem; }
+.quiz button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  padding: 0.6rem 0.8rem;
+  margin: 0.4rem 0;
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.quiz button:hover { border-color: var(--accent); }
+.quiz button.correct { border-color: var(--ok); background: var(--ok-soft); }
+.quiz button.wrong { border-color: var(--danger); background: var(--danger-soft); }
+.quiz .feedback {
+  margin-top: 0.8rem;
+  font-size: 0.92rem;
+  min-height: 1.2rem;
+  color: var(--muted);
+}
+
+/* ---- Navigazione a piè di pagina ---- */
+.footer-nav {
+  margin-top: 4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--rule);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.footer-nav a { display: inline-block; margin-right: 1.2rem; }
+.ask-teacher {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.95rem;
+  background: var(--accent-soft);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  margin-top: 2.5rem;
+}
+
+/* ---- Stampa ---- */
+@media print {
+  body { max-width: none; font-size: 11pt; color: #000; background: #fff; padding: 0; }
+  .quiz button { cursor: default; }
+  pre, code { background: #f2f2f2 !important; color: #000 !important; }
+  .footer-nav, .ask-teacher { page-break-inside: avoid; }
+}
